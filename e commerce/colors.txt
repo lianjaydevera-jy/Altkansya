@@ -1,0 +1,14 @@
+RGB(16, 42, 67)
+#102A43 · Primary
+Rich Emerald
+RGB(0, 143, 105)
+#008F69 · Accent
+Crisp White
+RGB(250, 252, 251)
+#FAFCFB · Background
+Soft Mint
+RGB(232, 242, 238)
+#E8F2EE · Secondary background
+Slate Gray
+RGB(82, 100, 119)
+#526477 · Secondary text

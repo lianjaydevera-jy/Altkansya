@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altkansya</title>
+    <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="page-shell">
+        <section class="loginContainer" aria-labelledby="login-title">
+            <form class="login-form" action="#" novalidate>
+                <div class="brand" aria-label="Altkansya">
+                    <img class="brand-logo" src="../assets/altkansya-logo.png" alt="Altkansya logo">
+                </div>
+
+                <header class="form-header">
+                    <p class="eyebrow">Welcome back</p>
+                    <h2 id="login-title">Login</h2>
+                </header>
+
+                <div class="input-box">
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder=" " required>
+                    <label for="email">Email</label>
+                    <span class="error-message" id="email-error"></span>
+                </div>
+
+                <div class="input-box has-password-toggle">
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required>
+                    <button class="password-toggle" type="button" aria-label="Show password"
+                        aria-controls="password" aria-pressed="false">
+                        <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12c2.2-4.1 5.5-6 10-6s7.8 1.9 10 6c-2.2 4.1-5.5 6-10 6S4.2 16.1 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                            <path d="M2 12c2.2-4.1 5.5-6 10-6s7.8 1.9 10 6c-2.2 4.1-5.5 6-10 6S4.2 16.1 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="m3 3 18 18"></path>
+                        </svg>
+                    </button>
+                    <label for="password">Password</label>
+                    <span class="error-message" id="password-error"></span>
+                </div>
+
+                <button type="submit">Login</button>
+
+                <p class="form-status" id="login-status" aria-live="polite"></p>
+
+                <p class="register">
+                    Don't have an account? <a href="registration.html">Sign Up</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+    <script src="password-toggle.js"></script>
+</body>
+
+</html>

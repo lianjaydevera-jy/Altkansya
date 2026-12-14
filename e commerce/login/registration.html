@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Altkansya</title>
+    <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="page-shell">
+        <section class="loginContainer" aria-labelledby="signup-title">
+            <form class="login-form signup-form" action="#" novalidate>
+                <div class="brand" aria-label="Altkansya">
+                    <img class="brand-logo" src="../assets/altkansya-logo.png" alt="Altkansya logo">
+                </div>
+
+                <header class="form-header">
+                    <p class="eyebrow">Join Altkansya</p>
+                    <h2 id="signup-title">Sign Up</h2>
+                </header>
+
+                <div class="input-box">
+                    <input id="full-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+                    <label for="full-name">Full Name</label>
+                    <span class="error-message" id="full-name-error"></span>
+                </div>
+
+                <div class="input-box">
+                    <input id="signup-email" name="email" type="email" autocomplete="email" placeholder=" " required>
+                    <label for="signup-email">Email</label>
+                    <span class="error-message" id="signup-email-error"></span>
+                </div>
+
+                <div class="input-box has-password-toggle">
+                        <input id="signup-password" name="password" type="password" autocomplete="new-password"
+                            placeholder=" " minlength="8" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}"
+                            title="Use at least 8 characters, including an uppercase letter, a lowercase letter, and a number."
+                            required>
+                        <button class="password-toggle" type="button" aria-label="Show password"
+                            aria-controls="signup-password" aria-pressed="false">
+                            <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12c2.2-4.1 5.5-6 10-6s7.8 1.9 10 6c-2.2 4.1-5.5 6-10 6S4.2 16.1 2 12Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                                <path d="M2 12c2.2-4.1 5.5-6 10-6s7.8 1.9 10 6c-2.2 4.1-5.5 6-10 6S4.2 16.1 2 12Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="m3 3 18 18"></path>
+                            </svg>
+                        </button>
+                        <label for="signup-password">Password</label>
+                        <span class="error-message" id="signup-password-error"></span>
+                    </div>
+
+                    <div class="input-box has-password-toggle">
+                        <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password"
+                            placeholder=" " required>
+                        <button class="password-toggle" type="button" aria-label="Show password"
+                            aria-controls="confirm-password" aria-pressed="false">
+                            <svg class="eye-icon eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12c2.2-4.1 5.5-6 10-6s7.8 1.9 10 6c-2.2 4.1-5.5 6-10 6S4.2 16.1 2 12Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                                <path d="M2 12c2.2-4.1 5.5-6 10-6s7.8 1.9 10 6c-2.2 4.1-5.5 6-10 6S4.2 16.1 2 12Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="m3 3 18 18"></path>
+                            </svg>
+                        </button>
+                        <label for="confirm-password">Confirm Password</label>
+                        <span class="error-message" id="confirm-password-error"></span>
+                </div>
+
+                <div class="input-box">
+                    <input id="signup-pin" name="pin" type="password" inputmode="numeric" autocomplete="off"
+                        placeholder=" " pattern="[0-9]{4}" maxlength="4" required>
+                    <label for="signup-pin">4-digit PIN</label>
+                    <span class="error-message" id="signup-pin-error"></span>
+                </div>
+
+                <button type="submit">Create Account</button>
+                <p class="form-status" id="signup-status" aria-live="polite"></p>
+
+                <p class="register">
+                    Already have an account? <a href="index.html">Login</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <script src="password-toggle.js"></script>
+    <script src="signup.js"></script>
+</body>
+
+</html>

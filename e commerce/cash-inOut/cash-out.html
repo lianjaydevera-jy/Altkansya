@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altkansya</title>
+  <script src="../auth-guard.js"></script>
+  <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+
+  <link rel="stylesheet" href="../sendreceive/sendreceive.css">
+  <link rel="stylesheet" href="../forReceipt/receipt.css">
+  <link rel="stylesheet" href="../dashboard-profile/css%20profile%20nd%20home.css">
+</head>
+
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+      <img src="../assets/altkansya-logo.png" alt="">
+    </a>
+    <a href="../dashboard-profile/profile%20nd%20home.html">Home</a>
+    <a href="../sendreceive/send.html">Send</a>
+    <a href="../sendreceive/receive.html" class="more">Receive</a>
+    <a href="./cash-in.html" class="more">Cash in</a>
+    <a href="./cash-out.html" class="more" aria-current="page">Cash out</a>
+    <a href="../transaction/transaction.html">History</a>
+    <a href="../dashboard-profile/profile%20nd%20home.html#profile">Profile</a>
+  </nav>
+
+  <main class="container">
+    <a class="mobile-page-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+      <img src="../assets/altkansya-logo.png" alt="">
+    </a>
+
+    <section class="balance-grid">
+
+      <div class="balance-hero">
+        <div>
+          <span class="balance-label">Available Wallet Balance</span>
+          <p id="balance-display" class="balance-value num" data-balance-visibility>₱0.00</p>
+        </div>
+        <span class="balance-label">Altkansya Digital Wallet</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-title">Total Cash Out</span>
+        <p id="cash-out-total" class="stat-amount num">₱0.00</p>
+        <span id="cash-out-count" class="stat-sub">0 withdrawals</span>
+      </div>
+
+      <div class="stat-card stat-card--white">
+        <span class="stat-title">Want to deposit?</span>
+        <p class="stat-sub">Add funds to your wallet using your preferred method.</p>
+        <a href="./cash-in.html" class="btn btn-accent btn-sm">Go to Cash In</a>
+      </div>
+
+    </section>
+
+    <div class="transfer-grid">
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Cash Out</h2>
+          <p>Withdraw funds from your Altkansya wallet.</p>
+        </div>
+
+        <form id="cash-out-form" class="form-stack" novalidate>
+
+          <div class="field">
+            <label for="cash-out-method">Withdrawal Method</label>
+            <select id="cash-out-method" required>
+              <option value="">Select withdrawal method</option>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cash-out-amount">Amount (PHP)</label>
+            <input id="cash-out-amount" class="num" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+
+          <div id="cash-out-feedback" class="feedback" role="status"></div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Withdraw Money
+          </button>
+
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Recent Cash Out Transactions</h2>
+          <p>Your latest wallet withdrawals.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+
+            <tbody id="cash-out-ledger"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <dialog id="receipt-dialog" class="receipt" aria-labelledby="receipt-title">
+    <div class="receipt-brand">
+      <img src="../assets/altkansya-logo.png" alt="Altkansya">
+    </div>
+    <h2 id="receipt-title">Transaction receipt</h2>
+    <dl class="receipt-list">
+      <dt>Status</dt>
+      <dd id="receipt-status"></dd>
+      <dt>Reference ID</dt>
+      <dd id="receipt-ref"></dd>
+      <dt>Date &amp; time</dt>
+      <dd id="receipt-date"></dd>
+      <dt id="receipt-detail-label">Details</dt>
+      <dd id="receipt-detail"></dd>
+      <dt>Note</dt>
+      <dd id="receipt-note"></dd>
+      <dt>Amount</dt>
+      <dd id="receipt-amount"></dd>
+      <dt>Fee</dt>
+      <dd id="receipt-fee"></dd>
+      <dt id="receipt-total-label">Total</dt>
+      <dd id="receipt-total" class="receipt-total"></dd>
+    </dl>
+    <div class="receipt-actions">
+      <button type="button" id="receipt-print">Print</button>
+      <button type="button" id="receipt-close">Done</button>
+    </div>
+  </dialog>
+
+  <script src="../balance-visibility.js"></script>
+  <script type="module" src="./cash-out.js"></script>
+</body>
+
+</html>

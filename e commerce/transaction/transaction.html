@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History | Altkansya</title>
+  <script src="../auth-guard.js"></script>
+  <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+  <link rel="stylesheet" href="../sendreceive/sendreceive.css">
+  <link rel="stylesheet" href="../forReceipt/receipt.css">
+  <link rel="stylesheet" href="./transaction.css">
+  <link rel="stylesheet" href="../dashboard-profile/css%20profile%20nd%20home.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+      <img src="../assets/altkansya-logo.png" alt="">
+    </a>
+    <a href="../dashboard-profile/profile%20nd%20home.html">Home</a>
+    <a href="../sendreceive/send.html">Send</a>
+    <a href="../sendreceive/receive.html" class="more">Receive</a>
+    <a href="../cash-inOut/cash-in.html" class="more">Cash in</a>
+    <a href="../cash-inOut/cash-out.html" class="more">Cash out</a>
+    <a href="./transaction.html" aria-current="page">History</a>
+    <a href="../dashboard-profile/profile%20nd%20home.html#profile">Profile</a>
+  </nav>
+
+  <main class="wrap">
+    <a class="mobile-page-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+      <img src="../assets/altkansya-logo.png" alt="">
+    </a>
+    <section class="balance-grid" aria-label="Wallet transaction summary">
+      <div class="balance-hero">
+        <span class="balance-label">Available Wallet Balance</span>
+        <p id="balance-display" class="balance-value num" data-balance-visibility>₱0.00</p>
+        <span class="balance-label">Altkansya Digital Wallet</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-title">Total Cash In</span>
+        <p id="cash-in-total" class="stat-amount stat-amount--in num">₱0.00</p>
+        <span class="stat-sub">Recorded deposits</span>
+      </div>
+      <div class="stat-card stat-card--white">
+        <span class="stat-title">Total Cash Out</span>
+        <p id="cash-out-total" class="stat-amount num">₱0.00</p>
+        <span class="stat-sub">Recorded withdrawals</span>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div class="card-header">
+        <h1>Transaction History</h1>
+        <p>Review deposits and withdrawals recorded in your wallet.</p>
+      </div>
+
+      <div class="history-controls">
+        <div class="field">
+          <label for="type-filter">Transaction type</label>
+          <select id="type-filter">
+            <option value="all">All transactions</option>
+            <option value="cash_in">Cash In</option>
+            <option value="cash_out">Cash Out</option>
+            <option value="send">Sent</option>
+            <option value="receive">Received</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="search-filter">Search transactions</label>
+          <input id="search-filter" type="search" placeholder="Search method, date, or status">
+        </div>
+      </div>
+
+      <p id="result-count" class="stat-sub" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Method</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th class="text-right">Amount</th>
+              <th>Receipt</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-ledger"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="receipt-dialog" class="receipt" aria-labelledby="receipt-title">
+    <div class="receipt-brand">
+      <img src="../assets/altkansya-logo.png" alt="Altkansya">
+    </div>
+    <h2 id="receipt-title">Transaction receipt</h2>
+    <dl class="receipt-list">
+      <dt>Status</dt>
+      <dd id="receipt-status"></dd>
+      <dt>Reference ID</dt>
+      <dd id="receipt-ref"></dd>
+      <dt>Date &amp; time</dt>
+      <dd id="receipt-date"></dd>
+      <dt id="receipt-detail-label">Details</dt>
+      <dd id="receipt-detail"></dd>
+      <dt>Note</dt>
+      <dd id="receipt-note"></dd>
+      <dt>Amount</dt>
+      <dd id="receipt-amount"></dd>
+      <dt>Fee</dt>
+      <dd id="receipt-fee"></dd>
+      <dt id="receipt-total-label">Total</dt>
+      <dd id="receipt-total" class="receipt-total"></dd>
+    </dl>
+    <div class="receipt-actions">
+      <button type="button" id="receipt-print">Print</button>
+      <button type="button" id="receipt-close">Done</button>
+    </div>
+  </dialog>
+
+  <script src="../balance-visibility.js"></script>
+  <script type="module" src="./transaction.js"></script>
+</body>
+</html>

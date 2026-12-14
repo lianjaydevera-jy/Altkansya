@@ -1,0 +1,253 @@
+:root {
+    --primary: #102A43;
+    --accent: #008F69;
+    --white: #FAFCFB;
+    --secondary-bg: #E8F2EE;
+    --secondary-text: #526477;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--white);
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(0, 143, 105, 0.12), transparent 26rem),
+        linear-gradient(135deg, var(--white) 0%, var(--secondary-bg) 100%);
+}
+
+.loginContainer {
+    width: min(100%, 440px);
+    background-color: var(--primary);
+    border-radius: 24px;
+    padding: 44px 40px;
+    box-shadow: 0 24px 60px rgba(16, 42, 67, 0.22);
+}
+
+.login-form {
+    width: 100%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.brand-logo {
+    display: block;
+    width: 170px;
+    height: 170px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.form-header {
+    margin: 36px 0 28px;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+    color: var(--secondary-bg);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(1.55rem, 5vw, 2rem);
+    color: var(--white);
+    line-height: 1.2;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.input-box label {
+    position: absolute;
+    top: 17px;
+    left: 16px;
+    color: var(--white);
+    font-size: 0.95rem;
+    pointer-events: none;
+    transition: 0.2s ease;
+    z-index: 1;
+}
+
+.input-box input {
+    width: 100%;
+    height: 56px;
+    background: rgba(250, 252, 251, 0.06);
+    border: 1px solid rgba(250, 252, 251, 0.22);
+    border-radius: 12px;
+    outline: none;
+    font-size: 0.95rem;
+    color: var(--white);
+    padding: 18px 16px 4px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.input-box.has-password-toggle input {
+    padding-right: 52px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    padding: 3px;
+    background: transparent;
+    border-radius: 6px;
+    color: var(--secondary-bg);
+}
+
+.password-toggle:hover {
+    background: rgba(250, 252, 251, 0.1);
+    box-shadow: none;
+    transform: none;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--secondary-bg);
+    outline-offset: 2px;
+}
+
+.eye-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.75;
+}
+
+.eye-icon[hidden] {
+    display: none !important;
+}
+
+.input-box input:focus,
+.input-box input:not(:placeholder-shown) {
+    border-color: var(--accent);
+    background: rgba(250, 252, 251, 0.09);
+}
+
+.input-box input:focus {
+    box-shadow: 0 0 0 3px rgba(104, 197, 166, 0.16);
+}
+
+.input-box input:focus ~ label,
+.input-box input:not(:placeholder-shown) ~ label {
+    top: 7px;
+    font-size: 0.72rem;
+    color: var(--secondary-bg);
+}
+
+.register a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+button {
+    width: 100%;
+    height: 48px;
+    background: var(--accent);
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    color: var(--white);
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    background: var(--accent);
+    box-shadow: 0 10px 24px rgba(0, 143, 105, 0.22);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.register {
+    margin-top: 22px;
+    color: var(--secondary-bg);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.form-status {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--secondary-bg);
+    color: var(--secondary-text);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.error-message {
+    display: block;
+    min-height: 18px;
+    margin-top: 5px;
+    color: #ffc4c4;
+    font-size: 0.78rem;
+}
+
+.input-box input.invalid {
+    border-color: #ff9b9b;
+}
+
+@media (max-width: 480px) {
+    .page-shell {
+        padding: 16px;
+    }
+
+    .loginContainer {
+        padding: 32px 22px;
+        border-radius: 18px;
+    }
+
+    .form-header {
+        margin-top: 28px;
+    }
+
+}

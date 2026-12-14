@@ -1,0 +1,28 @@
+<dialog id="receipt-dialog" class="receipt" aria-labelledby="receipt-title">
+    <div class="receipt-brand">
+        <img src="../assets/altkansya-logo.png" alt="Altkansya">
+    </div>
+    <h2 id="receipt-title">Transaction receipt</h2>
+    <dl class="receipt-list">
+        <dt>Status</dt>
+        <dd id="receipt-status"></dd>
+        <dt>Reference ID</dt>
+        <dd id="receipt-ref"></dd>
+        <dt>Date &amp; time</dt>
+        <dd id="receipt-date"></dd>
+        <dt id="receipt-detail-label">Details</dt>
+        <dd id="receipt-detail"></dd>
+        <dt>Note</dt>
+        <dd id="receipt-note"></dd>
+        <dt>Amount</dt>
+        <dd id="receipt-amount"></dd>
+        <dt>Fee</dt>
+        <dd id="receipt-fee"></dd>
+        <dt id="receipt-total-label">Total</dt>
+        <dd id="receipt-total" class="receipt-total"></dd>
+    </dl>
+    <div class="receipt-actions">
+        <button type="button" id="receipt-print">Print</button>
+        <button type="button" id="receipt-close">Done</button>
+    </div>
+</dialog>

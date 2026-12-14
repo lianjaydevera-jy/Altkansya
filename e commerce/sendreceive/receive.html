@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Altkansya-Receive</title>
+    <script src="../auth-guard.js"></script>
+    <meta name="description" content="View your receiving details and incoming payments in your local Altkansya demo wallet." />
+    <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+    <link rel="stylesheet" href="./sendreceive.css" />
+    <link rel="stylesheet" href="../dashboard-profile/css%20profile%20nd%20home.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+        <img src="../assets/altkansya-logo.png" alt="">
+      </a>
+      <a href="../dashboard-profile/profile%20nd%20home.html">Home</a>
+      <a href="./send.html">Send</a>
+      <a href="./receive.html" class="more" aria-current="page">Receive</a>
+      <a href="../cash-inOut/cash-in.html" class="more">Cash in</a>
+      <a href="../cash-inOut/cash-out.html" class="more">Cash out</a>
+      <a href="../transaction/transaction.html">History</a>
+      <a href="../dashboard-profile/profile%20nd%20home.html#profile">Profile</a>
+    </nav>
+
+    <main class="container">
+      <a class="mobile-page-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+        <img src="../assets/altkansya-logo.png" alt="">
+      </a>
+      <section class="balance-grid" aria-label="Account summary">
+        <div class="balance-hero">
+          <div>
+            <span class="balance-label">Available Balance · Primary Checking ••4829</span>
+            <p id="balance-display" class="balance-value num" data-balance-visibility>₱0.00</p>
+          </div>
+          <span class="balance-label">Local demo wallet</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-title">Total Received</span>
+          <p id="received-total" class="stat-amount stat-amount--in num">+₱3,885.50</p>
+          <span id="received-count" class="stat-sub">2 incoming transfers</span>
+        </div>
+
+        <div class="stat-card stat-card--white">
+          <span class="stat-title">Sending Funds?</span>
+          <p class="stat-sub">Switch to the Send Money page to dispatch an instant transfer.</p>
+          <a href="./send.html" class="btn btn-accent btn-sm">Go to Send</a>
+        </div>
+      </section>
+
+      <div class="transfer-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Receive Money</h2>
+            <p>Share these details to receive a payment.</p>
+          </div>
+
+          <section class="receive-account" aria-labelledby="receive-account-title">
+            <h3 id="receive-account-title">Your receiving details</h3>
+            <dl>
+              <dt>Handler</dt>
+              <dd id="receive-handler">Loading…</dd>
+              <dt>Mobile number</dt>
+              <dd id="receive-mobile">Loading…</dd>
+            </dl>
+            <img
+              class="receive-qr"
+              src="../forReceipt/empty-qr.svg"
+              alt="QR code with no data encoded"
+              width="220"
+              height="220"
+            />
+            <p class="receive-qr-label">QR Code</p>
+            <p class="receive-security-note">
+              Incoming transfers are credited after the sender confirms their PIN.
+            </p>
+          </section>
+
+          <div id="receive-feedback" class="feedback" role="status"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Recent Incoming Deposits</h2>
+            <p>Payments credited to your Altkansya account</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sender</th>
+                  <th>Type</th>
+                  <th>Note</th>
+                  <th>Date</th>
+                  <th class="text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="received-ledger-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="../balance-visibility.js"></script>
+    <script type="module" src="./receive.js"></script>
+  </body>
+</html>

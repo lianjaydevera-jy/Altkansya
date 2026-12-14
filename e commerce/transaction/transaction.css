@@ -1,0 +1,39 @@
+.history-card {
+  min-width: 0;
+}
+
+.history-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) minmax(220px, 1.3fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.transaction-status {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.transaction-status--completed {
+  color: var(--pos);
+}
+
+.transaction-status--pending {
+  color: var(--muted);
+}
+
+.transaction-status--failed {
+  color: var(--neg);
+}
+
+.history-empty {
+  padding: 28px 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .history-controls {
+    grid-template-columns: 1fr;
+  }
+}

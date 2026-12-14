@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Altkansya</title>
+  <script src="../auth-guard.js"></script>
+  <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+  <link rel="stylesheet" href="./css%20profile%20nd%20home.css">
+</head>
+
+<body>
+  <nav id="nav" class="nav" aria-label="Main"></nav>
+
+  <!-- HOME VIEW -->
+  <main class="wrap" id="view-home" hidden>
+    <header class="top">
+      <a class="dashboard-logo" href="#home" aria-label="Altkansya home">
+        <img src="../assets/altkansya-logo.png" alt="">
+      </a>
+      <div>
+        <p class="hint" style="margin:0">Welcome back</p>
+        <h1 id="h-greet">&nbsp;</h1>
+      </div>
+      <span id="h-avatar"></span>
+    </header>
+    <section class="card balance" aria-labelledby="bal-l">
+      <small id="bal-l">Available balance</small>
+      <div class="amt num" id="h-bal" aria-live="polite" data-balance-visibility>—</div>
+      <small>Wallet ID <span class="num" id="h-wid">—</span></small>
+      <div style="margin-top:12px"><span class="chip" id="h-status"></span></div>
+    </section>
+    <nav class="actions" aria-label="Quick actions">
+      <a href="../sendreceive/send.html"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>Send</a>
+      <a href="../cash-inOut/cash-in.html"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>Cash in</a>
+      <a href="../cash-inOut/cash-out.html"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14" />
+        </svg>Cash out</a>
+      <a href="../sendreceive/receive.html"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>Receive</a>
+    </nav>
+    <section class="card" aria-labelledby="act-h">
+      <div class="head">
+        <h2 id="act-h">Recent activity</h2><a class="link" href="../transaction/transaction.html">View all</a>
+      </div>
+      <div id="h-activity" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <!-- PROFILE VIEW -->
+  <main class="wrap" id="view-profile" hidden>
+    <header class="top">
+      <a class="dashboard-logo" href="#home" aria-label="Altkansya home">
+        <img src="../assets/altkansya-logo.png" alt="">
+      </a>
+      <h1>Profile</h1><span id="p-avatar"></span>
+    </header>
+    <div id="p-load-err"></div>
+    <section class="card" aria-labelledby="acc-h">
+      <h2 id="acc-h" style="margin-bottom:12px">Account</h2>
+      <dl>
+        <dt>Full name</dt>
+        <dd id="p-full">—</dd>
+        <dt>Email</dt>
+        <dd id="p-email">—</dd>
+        <dt>Assigned phone number</dt>
+        <dd id="p-phone">—</dd>
+        <dt>Wallet ID</dt>
+        <dd class="num" id="p-wid">—</dd>
+        <dt>Status</dt>
+        <dd><span class="chip" id="p-status">—</span></dd>
+      </dl>
+      <p class="hint" id="p-verify-hint"></p>
+    </section>
+    <section class="card" aria-labelledby="verify-h">
+      <h2 id="verify-h" style="margin-bottom:8px">Account verification</h2>
+      <p class="hint verification-description" id="verification-description">
+        Choose a verification type, allow camera access, and take a photo. This demo simulates processing locally, then discards the photo without uploading or storing it.
+      </p>
+      <p class="status verification-feedback" id="verification-feedback" role="status" hidden></p>
+      <form id="verification-form" class="verification-form" novalidate>
+        <fieldset class="verification-options">
+          <legend>Choose one verification type</legend>
+          <label class="verification-option">
+            <input type="radio" name="verificationType" value="student_id" required>
+            <span>
+              <strong>Student verification</strong>
+              <small>School ID</small>
+            </span>
+          </label>
+          <label class="verification-option">
+            <input type="radio" name="verificationType" value="philippine_id" required>
+            <span>
+              <strong>Standard verification</strong>
+              <small>National ID or another valid Philippine ID</small>
+            </span>
+          </label>
+        </fieldset>
+        <button class="btn" id="verification-submit" type="submit">Open camera</button>
+      </form>
+      <div id="verification-camera" class="verification-camera" hidden>
+        <video id="verification-video" autoplay playsinline muted aria-label="Camera preview of your ID"></video>
+        <canvas id="verification-canvas" hidden></canvas>
+        <div class="verification-camera-actions">
+          <button class="btn" id="verification-capture" type="button">Take photo</button>
+          <button class="btn ghost" id="verification-camera-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+      <div id="verification-processing" class="verification-processing" role="status" aria-live="polite" hidden>
+        <span class="verification-spinner" aria-hidden="true"></span>
+        <span>Processing verification photo…</span>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="edit-h">
+      <h2 id="edit-h" style="margin-bottom:12px">Edit details</h2>
+      <form id="p-form" novalidate>
+        <div>
+          <label for="displayName">Display name</label>
+          <input id="displayName" name="displayName" autocomplete="nickname" maxlength="40"
+            aria-describedby="displayName-e">
+          <p class="err" id="displayName-e"></p>
+        </div>
+        <div>
+          <label for="personalNote">Personal Note</label>
+          <textarea id="personalNote" name="personalNote" maxlength="200"
+            aria-describedby="personalNote-h personalNote-e"></textarea>
+          <p class="hint" id="personalNote-h">Optional note saved to your profile.</p>
+          <p class="err" id="personalNote-e"></p>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style="font-weight:600;margin-bottom:8px">Avatar color</legend>
+          <div class="swatches" id="p-swatches"></div>
+        </fieldset>
+        <p class="status" id="p-msg" role="status" hidden></p>
+        <button class="btn" id="p-save" type="submit">Save changes</button>
+      </form>
+    </section>
+    <button class="btn ghost" id="p-logout" type="button">Log out</button>
+  </main>
+
+  <script src="../balance-visibility.js"></script>
+  <script type="module" src="./profile%20nd%20home.js"></script>
+</body>
+
+</html>

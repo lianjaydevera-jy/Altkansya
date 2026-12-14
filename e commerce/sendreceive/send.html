@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Altkansya</title>
+    <script src="../auth-guard.js"></script>
+    <meta name="description" content="Send instant zero-fee transfers from your Altkansya account." />
+    <link rel="icon" type="image/png" href="../assets/altkansya-logo.png">
+    <link rel="stylesheet" href="./sendreceive.css" />
+    <link rel="stylesheet" href="../forReceipt/receipt.css" />
+    <link rel="stylesheet" href="../dashboard-profile/css%20profile%20nd%20home.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+        <img src="../assets/altkansya-logo.png" alt="">
+      </a>
+      <a href="../dashboard-profile/profile%20nd%20home.html">Home</a>
+      <a href="./send.html" aria-current="page">Send</a>
+      <a href="./receive.html" class="more">Receive</a>
+      <a href="../cash-inOut/cash-in.html" class="more">Cash in</a>
+      <a href="../cash-inOut/cash-out.html" class="more">Cash out</a>
+      <a href="../transaction/transaction.html">History</a>
+      <a href="../dashboard-profile/profile%20nd%20home.html#profile">Profile</a>
+    </nav>
+
+    <main class="container">
+      <a class="mobile-page-brand" href="../dashboard-profile/profile%20nd%20home.html" aria-label="Altkansya home">
+        <img src="../assets/altkansya-logo.png" alt="">
+      </a>
+      <section class="balance-grid" aria-label="Account summary">
+        <div class="balance-hero">
+          <div>
+            <span class="balance-label">Available Balance · Primary Checking ••4829</span>
+            <p id="balance-display" class="balance-value num" data-balance-visibility>₱0.00</p>
+          </div>
+          <span class="balance-label">Instant zero-fee outgoing transfers</span>
+        </div>
+
+        <div class="stat-card stat-card--white">
+          <span class="stat-title">Total Sent</span>
+          <p id="sent-total" class="stat-amount num">-₱1,890.00</p>
+          <span id="sent-count" class="stat-sub">2 outgoing transfers</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-title">Need Funds Instead?</span>
+          <p class="stat-sub">Share your link or log an incoming payment on the Receive page.</p>
+          <a href="./receive.html" class="btn btn-primary btn-sm">Go to Receive</a>
+        </div>
+      </section>
+
+      <div class="transfer-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Send Money</h2>
+            <p>Instant zero-fee transfer from Primary Checking</p>
+          </div>
+
+          <form id="send-form" class="form-stack" novalidate>
+            <div class="field">
+              <label>Quick Recipients</label>
+              <div class="chip-row" id="recipient-chips"></div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="send-name">Recipient Name</label>
+                <input id="send-name" type="text" list="recipient-name-options"
+                  placeholder="Filled from the recipient phone number" />
+                <datalist id="recipient-name-options"></datalist>
+              </div>
+              <div class="field">
+                <label for="send-handle">Phone Number or Handle</label>
+                <input id="send-handle" type="text" list="recipient-identifier-options"
+                  placeholder="+63 phone number or @handle" required />
+                <datalist id="recipient-identifier-options"></datalist>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="send-amount">Amount (PHP)</label>
+              <input id="send-amount" class="num" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+            </div>
+
+            <div class="chip-row" id="amount-chips">
+              <button type="button" class="chip-btn" data-amount="50.00">₱50</button>
+              <button type="button" class="chip-btn" data-amount="150.00">₱150</button>
+              <button type="button" class="chip-btn" data-amount="500.00">₱500</button>
+            </div>
+
+            <div class="field">
+              <label for="send-note">Note (Optional)</label>
+              <input id="send-note" type="text" placeholder="Rent share, invoice #104..." />
+            </div>
+
+            <div id="send-feedback" class="feedback" role="status"></div>
+
+            <button type="submit" class="btn btn-accent btn-full">Send Money</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Recent Outgoing Transfers</h2>
+            <p>Payments sent from your Altkansya account</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Recipient</th>
+                  <th>Type</th>
+                  <th>Note</th>
+                  <th>Date</th>
+                  <th class="text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="sent-ledger-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="receipt-dialog" class="receipt" aria-labelledby="receipt-title">
+      <div class="receipt-brand">
+        <img src="../assets/altkansya-logo.png" alt="Altkansya">
+      </div>
+      <h2 id="receipt-title">Transaction receipt</h2>
+      <dl class="receipt-list">
+        <dt>Status</dt>
+        <dd id="receipt-status"></dd>
+        <dt>Reference ID</dt>
+        <dd id="receipt-ref"></dd>
+        <dt>Date &amp; time</dt>
+        <dd id="receipt-date"></dd>
+        <dt id="receipt-detail-label">Details</dt>
+        <dd id="receipt-detail"></dd>
+        <dt>Note</dt>
+        <dd id="receipt-note"></dd>
+        <dt>Amount</dt>
+        <dd id="receipt-amount"></dd>
+        <dt>Fee</dt>
+        <dd id="receipt-fee"></dd>
+        <dt id="receipt-total-label">Total</dt>
+        <dd id="receipt-total" class="receipt-total"></dd>
+      </dl>
+      <div class="receipt-actions">
+        <button type="button" id="receipt-print">Print</button>
+        <button type="button" id="receipt-close">Done</button>
+      </div>
+    </dialog>
+
+    <script src="../balance-visibility.js"></script>
+    <script type="module" src="./send.js"></script>
+  </body>
+</html>
